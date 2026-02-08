@@ -1,0 +1,33 @@
+# lakeFS S3 Gateway Integration - Default Configuration
+#
+# This file configures connection parameters for both the S3 gateway
+# and the lakeFS REST API.
+
+# lakeFS server connection
+lakefs:
+  # Base URL for the lakeFS API (also serves the S3 gateway)
+  endpoint: "http://localhost:8000"
+  # lakeFS access credentials
+  access_key_id: "AKIAIOSFODNN7EXAMPLE"
+  secret_access_key: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+
+# S3 Gateway settings
+s3_gateway:
+  # The S3 gateway runs on the same endpoint as lakeFS.
+  # Set use_ssl to true when lakeFS is served over HTTPS.
+  use_ssl: false
+  # lakeFS requires path-style addressing (virtual-hosted-style is not supported).
+  force_path_style: true
+  # AWS region placeholder (lakeFS ignores this but some SDKs require it).
+  region: "us-east-1"
+
+# Default repository settings
+repository:
+  name: "example-repo"
+  storage_namespace: "s3://my-bucket/repos/example-repo"
+  default_branch: "main"
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
